@@ -1,0 +1,14 @@
+
+.env
+backend/.env
+fleetflow_backup.sql
+
+.env
+backend/.env
+fleetflow_backup.sql
+*.db
+venv/
+backend/venv/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
