@@ -20,7 +20,9 @@ import {
 import apiClient from "../api/client";
 import AppShell from "../components/AppShell";
 
-const BACKEND_BASE = "http://127.0.0.1:8000";
+const BACKEND_BASE = import.meta.env.VITE_API_BASE_URL
+  ? import.meta.env.VITE_API_BASE_URL.replace("/api/v1", "")
+  : "https://my-fleetflow.onrender.com";
 
 export default function DriverPortal() {
   const navigate = useNavigate();

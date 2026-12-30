@@ -55,9 +55,9 @@ export default function LiveTracking() {
     }
     if (!selectedShipment) return;
 
-    const socket = new WebSocket(
-      `ws://127.0.0.1:8000/api/v1/ws/tracking/${selectedShipment.id}`
-    );
+    const apiBase = import.meta.env.VITE_API_BASE_URL || "https://my-fleetflow.onrender.com/api/v1";
+    const wsBase = apiBase.replace(/^https/, "wss").replace(/^http/, "ws");
+    const socket = new WebSocket(`${wsBase}/ws/tracking/${selectedShipment.id}`);
     wsRef.current = socket;
 
     socket.onopen = () => setWsConnected(true);
